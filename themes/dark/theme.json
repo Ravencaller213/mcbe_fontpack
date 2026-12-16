@@ -1,0 +1,7 @@
+{
+  "id": "dark",
+  "name": "Dark UI",
+  "approx_background_hex": "#313233",
+  "variable_overrides": {},
+  "_note": "Dark is vanilla's look, so no overrides are needed. approx_background_hex is only used for the contrast warning and is an estimate: measure it against your own screenshots."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "light",
+  "name": "Light UI",
+  "approx_background_hex": "#C6C6C6",
+  "variable_overrides": {},
+  "_note": "SCAFFOLD ONLY. Put light-mode variable overrides here, and drop replacement textures in themes/light/textures/ (mirrors the pack's textures/ folder). See README 'Light mode'."
+}

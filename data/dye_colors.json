@@ -1,0 +1,18 @@
+{
+  "white":      {"name": "White",      "hex": "#F9FFFE"},
+  "light_gray": {"name": "Light Gray", "hex": "#9D9D97"},
+  "gray":       {"name": "Gray",       "hex": "#474F52"},
+  "black":      {"name": "Black",      "hex": "#1D1D21"},
+  "brown":      {"name": "Brown",      "hex": "#835432"},
+  "red":        {"name": "Red",        "hex": "#B02E26"},
+  "orange":     {"name": "Orange",     "hex": "#F9801D"},
+  "yellow":     {"name": "Yellow",     "hex": "#FED83D"},
+  "lime":       {"name": "Lime",       "hex": "#80C71F"},
+  "green":      {"name": "Green",      "hex": "#5E7C16"},
+  "cyan":       {"name": "Cyan",       "hex": "#169C9C"},
+  "light_blue": {"name": "Light Blue", "hex": "#3AB3DA"},
+  "blue":       {"name": "Blue",       "hex": "#3C44AA"},
+  "purple":     {"name": "Purple",     "hex": "#8932B8"},
+  "magenta":    {"name": "Magenta",    "hex": "#C74EBD"},
+  "pink":       {"name": "Pink",       "hex": "#F38BAA"}
+}
