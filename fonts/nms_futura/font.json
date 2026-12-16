@@ -1,0 +1,15 @@
+{
+  "id": "nms_futura",
+  "name": "NMS Futura Pro Book",
+  "description": "Clean geometric sans (Latin, 925 glyphs)",
+  "source": "NMSFuturaProBook_Kerned.ttf",
+  "pixel_size": 12,
+  "cell": 16,
+  "pages": "latin",
+  "license": "OFL-1.1",
+  "license_url": "http://scripts.sil.org/OFL",
+  "license_file": "LICENSE.txt",
+  "copyright": "No Man's Sky Community Developers and Designers, Copyright 2020",
+  "redistribution_verified": true,
+  "order": 1
+}

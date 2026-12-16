@@ -1,17 +1,34 @@
 {
   "name": "Font & Color Pack",
   "description": "Selectable fonts, default text color, and light/dark UI.",
-  "version": [0, 1, 0],
-  "min_engine_version": [1, 26, 70],
+  "version": [
+    0,
+    1,
+    0
+  ],
+  "min_engine_version": [
+    1,
+    26,
+    70
+  ],
   "uuid_namespace": "6f1c2b0e-8f6a-4a43-9d0e-2f0a5b7c9e11",
   "output_dir": "dist",
-
   "recolor": {
     "_comment": "Which vanilla $*_text_color variables get replaced by the chosen default color. A variable is recolored if its vanilla value is the 'match_value' (white) and its name matches none of 'exclude_patterns' (glob). Add 'hover'/'pressed' etc. to exclude_patterns to keep vanilla interaction cues.",
-    "match_value": [1.0, 1.0, 1.0],
-    "exclude_patterns": ["*hover*", "*pressed*", "*locked*"],
-    "extra_include": ["$chat_text_color"]
+    "match_value": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "exclude_patterns": [
+      "*hover*",
+      "*pressed*",
+      "*locked*"
+    ],
+    "extra_include": [
+      "$chat_text_color"
+    ]
   },
-
-  "contrast_warn_below": 3.0
+  "contrast_warn_below": 3.0,
+  "subpack_memory_tier": 0
 }

@@ -1,7 +1,14 @@
 {
   "id": "dark",
   "name": "Dark UI",
-  "approx_background_hex": "#313233",
   "variable_overrides": {},
-  "_note": "Dark is vanilla's look, so no overrides are needed. approx_background_hex is only used for the contrast warning and is an estimate: measure it against your own screenshots."
+  "_note": "Dark = Light UI (vanilla) -> dark. Textures: run tools/derive_dark_textures.py (output in textures_generated/, gitignored). text_swap turns vanilla's dark-gray text (on light panels) light; enable it ONLY once enough panel textures are darkened, or text becomes unreadable on still-light panels.",
+  "text_swap_enabled": false,
+  "text_swap": {
+    "max_value": 0.45,
+    "to": "#F9FFFE"
+  },
+  "approx_text_surface_hex": "#313233",
+  "_surface_note": "Approximate surface behind the white-role text we recolor (used only for the contrast warning). UNVERIFIED: measure from in-game screenshots.",
+  "order": 2
 }

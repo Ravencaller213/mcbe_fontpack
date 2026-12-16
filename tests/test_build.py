@@ -74,6 +74,30 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(uuids("red"), uuids("red"))
         self.assertNotEqual(uuids("red"), uuids("blue"))
 
+    def test_modular_build_structure(self):
+        fonts = {"t": {"id": "t", "name": "Test", "source": "t.ttf", "pages": ["00"], "dir": self.fonts["t"]["dir"],
+                       "redistribution_verified": True}}
+        outs, _ = build.build_modular(self.cfg, self.dyes, self.themes, fonts, ["t"], list(self.dyes), list(self.themes), self.out)
+        names = {p.name for p in outs}
+        self.assertEqual(names, {"fonts.mcpack", "textcolor.mcpack", "uitheme.mcpack", "Font_and_Color_Pack.mcaddon"})
+        with zipfile.ZipFile(self.out / "textcolor.mcpack") as z:
+            m = json.loads(z.read("manifest.json"))
+            self.assertEqual(len(m["subpacks"]), 16)
+            for sp in m["subpacks"]:
+                self.assertIn(f"subpacks/{sp['folder_name']}/ui/_global_variables.json", z.namelist())
+                self.assertTrue(0 <= sp["memory_performance_tier"] <= 5)  # Mojang Subpack schema 3.0.0
+        with zipfile.ZipFile(self.out / "uitheme.mcpack") as z:
+            self.assertEqual([s["folder_name"] for s in json.loads(z.read("manifest.json"))["subpacks"]], ["light", "dark"])
+
+    def test_all_pack_uuids_unique(self):
+        outs, _ = build.build_modular(self.cfg, self.dyes, self.themes, self.fonts, ["t"], ["red"], ["light"], self.out)
+        ids = []
+        for p in outs:
+            if p.suffix == ".mcpack":
+                m = json.loads(zipfile.ZipFile(p).read("manifest.json"))
+                ids += [m["header"]["uuid"], m["modules"][0]["uuid"]]
+        self.assertEqual(len(ids), len(set(ids)))
+
     def test_low_contrast_warns(self):
         _, w = build.build_variant(self.cfg, self.dyes, self.themes, self.fonts, "t", "black", "dark", self.out)
         self.assertTrue(any("contrast" in x for x in w))

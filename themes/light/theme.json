@@ -1,7 +1,9 @@
 {
   "id": "light",
-  "name": "Light UI",
-  "approx_background_hex": "#C6C6C6",
+  "name": "Light UI (default)",
   "variable_overrides": {},
-  "_note": "SCAFFOLD ONLY. Put light-mode variable overrides here, and drop replacement textures in themes/light/textures/ (mirrors the pack's textures/ folder). See README 'Light mode'."
+  "_note": "Light is Minecraft's default; this theme changes nothing. In subpack mode it exists so 'Light' is an explicit choice in the slider.",
+  "approx_text_surface_hex": "#313233",
+  "_surface_note": "Approximate surface behind the white-role text we recolor (used only for the contrast warning). UNVERIFIED: measure from in-game screenshots.",
+  "order": 1
 }

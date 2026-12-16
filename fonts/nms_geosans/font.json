@@ -1,0 +1,15 @@
+{
+  "id": "nms_geosans",
+  "name": "NMS Geo Sans",
+  "description": "No Man's Sky UI sans (Latin, 236 glyphs)",
+  "source": "NMSGeoSans_Kerned.ttf",
+  "pixel_size": 12,
+  "cell": 16,
+  "pages": "latin",
+  "license": "OFL-1.1",
+  "license_url": "http://scripts.sil.org/OFL",
+  "license_file": "LICENSE.txt",
+  "copyright": "No Man's Sky Community Developers & Designers, Copyright 2020",
+  "redistribution_verified": true,
+  "order": 2
+}

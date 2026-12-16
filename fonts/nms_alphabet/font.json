@@ -1,0 +1,15 @@
+{
+  "id": "nms_alphabet",
+  "name": "NMS Alphabet (alien script)",
+  "description": "Novelty: Latin keys render as alien glyphs, unreadable without decoding",
+  "source": "nms-alphabet.ttf",
+  "pixel_size": 12,
+  "cell": 16,
+  "pages": "latin",
+  "license": "FontStruct License (terms not verified)",
+  "license_url": "https://fontstruct.com/fontstructions/show/2147661/nms-alphabet-1",
+  "license_file": "LICENSE.txt",
+  "copyright": "Copyright seontonppa 2022",
+  "redistribution_verified": false,
+  "order": 3
+}

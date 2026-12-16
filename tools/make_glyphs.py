@@ -48,14 +48,16 @@ def render_page(font, page_hex, cell=16, baseline_frac=0.82):
     return img if drew else None
 
 
-def rasterize(ttf, out_dir, pixel_size=12, pages=None, ascii8=True):
+def rasterize(ttf, out_dir, pixel_size=12, pages=None, ascii8=False, cell=16):
+    """pixel_size is expressed for a 16px cell and scaled up for larger cells (cell=32/64 = HD pages; unverified in-engine)."""
     from PIL import Image, ImageDraw, ImageFont
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    font = ImageFont.truetype(str(ttf), pixel_size, layout_engine=ImageFont.Layout.BASIC)
+    scale = cell / 16
+    font = ImageFont.truetype(str(ttf), max(1, round(pixel_size * scale)), layout_engine=ImageFont.Layout.BASIC)
     written = []
     for p in resolve_pages(pages):
-        img = render_page(font, p, cell=16)
+        img = render_page(font, p, cell=cell)
         if img is not None:
             name = f"glyph_{p}.png"
             img.save(out / name)
@@ -80,10 +82,12 @@ def main():
     ap.add_argument("ttf")
     ap.add_argument("out_dir")
     ap.add_argument("--size", type=int, default=12)
+    ap.add_argument("--cell", type=int, default=16, help="cell px: 16 (vanilla), 32, 64 (HD, unverified)")
+    ap.add_argument("--ascii8", action="store_true", help="also write font/default8.png")
     ap.add_argument("--pages", default="latin", help="latin | all | comma list of hex pages, e.g. 00,01,25")
     a = ap.parse_args()
     pages = a.pages if a.pages in ("latin", "all") else a.pages.split(",")
-    names = rasterize(a.ttf, a.out_dir, a.size, pages)
+    names = rasterize(a.ttf, a.out_dir, a.size, pages, a.ascii8, a.cell)
     print(f"wrote {len(names)} files to {a.out_dir}")
 
 
